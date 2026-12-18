@@ -1,0 +1,72 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* mock Orion data standing in for the course library */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9bde955967d34eda989e9bed0d00d40f
+3          data orion.orders_midyear;
+4            input customer_id month1-month6;
+5            datalines;
+11         ;
+12         run;
+
+NOTE: The data set ORION.ORDERS_MIDYEAR has 5 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+13
+14         data sale_stats;
+15         	set orion.orders_midyear;
+16         	MonthAvg=round(mean(of month:));
+17         	MonthMax=max(of month:);
+18         	MonthSum=sum(of month:);
+19         run;
+
+NOTE: There were 5 observations read from the data set ORION.ORDERS_MIDYEAR.
+NOTE: The data set WORK.SALE_STATS has 5 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         proc print data=sale_stats;
+22         	var Customer_ID MonthAvg MonthMax
+23         		MonthSum;
+24         run;
+
+NOTE: There were 5 observations read from the data set WORK.SALE_STATS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         /* challenge */
+27
+28         data freqcustomers;
+29         	set orion.orders_midyear;
+30         	if n(of month:)>=5;
+31         	median = median(of month:);
+32         	max = max(of month:);
+33         	max2 = largest(2,of month:);
+34
+35         proc print data=freqcustomers;
+
+NOTE: There were 5 observations read from the data set ORION.ORDERS_MIDYEAR.
+NOTE: The data set WORK.FREQCUSTOMERS has 3 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         run;
+
+NOTE: There were 3 observations read from the data set WORK.FREQCUSTOMERS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

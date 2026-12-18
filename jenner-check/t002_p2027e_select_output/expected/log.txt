@@ -1,0 +1,116 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* mock Orion data standing in for the course library */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_be7cccc473294fbfb52fd826265504bf
+3          data orion.employee_organization;
+4            length department $ 20 job_title $ 20;
+5            input employee_id department & $20. job_title & $20. manager_id;
+6            datalines;
+15         ;
+16         run;
+
+NOTE: The data set ORION.EMPLOYEE_ORGANIZATION has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         data orion.orders;
+18           input order_id order_type customer_id employee_id order_date :date9. delivery_date :date9.;
+19           format order_date delivery_date date9.;
+20           datalines;
+31         ;
+32         run;
+
+NOTE: The data set ORION.ORDERS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         data sales(keep = employee_id job_title manager_id)
+35         	exec (keep = employee_id job_title);
+36         	set orion.employee_organization;
+37         	select(Department);
+38         	when('Sales') output sales;
+39         	when('Executives')  output exec;
+40         	otherwise;
+41         	end;
+42         run;
+
+NOTE: There were 8 observations read from the data set ORION.EMPLOYEE_ORGANIZATION.
+NOTE: The data set WORK.SALES has 3 observations and 3 variables.
+NOTE: The data set WORK.EXEC has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44         proc print data = sales (obs= 6 );
+45         run;
+
+NOTE: There were 3 observations read from the data set WORK.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         proc print data = exec ( firstobs = 2 obs = 3);
+48         run;
+
+NOTE: There were 1 observations read from the data set WORK.EXEC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         /* level 2 */
+51
+52         data instore(keep=order_id customer_id order_date)
+53         	delivery(keep=order_id customer_id order_date delivery_date);
+54         	set orion.orders ;*(obs=30);
+55         	where order_type = 1 ;
+56         	shipdays = delivery_date - order_date;
+57         	select;
+58         	when(shipdays = 0) output instore;
+59         	when(shipdays > 0) output delivery;
+60         	otherwise;
+61         	end;
+62         run;
+
+NOTE: There were 4 observations read from the data set ORION.ORDERS.
+      WHERE order_type=1;
+NOTE: The data set WORK.INSTORE has 3 observations and 3 variables.
+NOTE: The data set WORK.DELIVERY has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+63
+64         proc print data=delivery;
+65         run;
+
+NOTE: There were 1 observations read from the data set WORK.DELIVERY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         proc freq data  = instore;
+68         	format order_date year.;
+69         	tables order_date;
+70         run;
+NOTE: There were 3 observations read from the data set WORK.INSTORE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

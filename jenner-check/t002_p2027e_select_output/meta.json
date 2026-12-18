@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_p2027e_select_output",
+  "source_file": "p2027e.sas",
+  "source_blob_sha": "9ba8daae7e81dbd6de9badca458995aec7acb34e",
+  "source_commit": "c5f3d0a07bd395ef5c8494a4a809b71002d0b8c4",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas supplies mock Orion course tables (inline datalines) via a local libname."
+}

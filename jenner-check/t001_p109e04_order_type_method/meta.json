@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_p109e04_order_type_method",
+  "source_file": "p109e04.sas",
+  "source_blob_sha": "deb6f9c945ea96dae46792accf488f774cb35bc4",
+  "source_commit": "c5f3d0a07bd395ef5c8494a4a809b71002d0b8c4",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas supplies mock Orion course tables (inline datalines) via a local libname."
+}

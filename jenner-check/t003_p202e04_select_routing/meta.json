@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_p202e04_select_routing",
+  "source_file": "p202e04.sas",
+  "source_blob_sha": "c4d7be38f5feb40afc3dc9570fb3f8ad0c5d567a",
+  "source_commit": "c5f3d0a07bd395ef5c8494a4a809b71002d0b8c4",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas supplies mock Orion course tables (inline datalines) via a local libname."
+}

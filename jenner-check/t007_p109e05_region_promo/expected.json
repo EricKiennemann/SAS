@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T07:05:00.166400Z",
+  "_captured_run_id": "r_67fecb15ce6549bb95dc82564bf89567",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ORION.SUPPLIER has 5 observations and 2 variables.",
+    "NOTE: The data set ORION.CUSTOMER_DIM has 5 observations and 4 variables.",
+    "NOTE: There were 5 observations read from the data set ORION.SUPPLIER.",
+    "NOTE: The data set WORK.REGION has 5 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

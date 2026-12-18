@@ -1,0 +1,22 @@
+                                                   The Jenner System               07:04 Friday, December 18, 2026     1
+
+                  Obs    supplier_name        country    Region               discount    discounttype
+
+                   1     Greenfield Sports      US       north america          0.10        required
+                   2     Maple Outdoor          CA       north america          0.10        required
+                   3     Berlin Gear            DE       not north america      0.05        optional
+                   4     Outback Supply         AU       not north america      0.05        optional
+                   5     Peak Equipment         US       north america          0.10        required
+
+
+                                                   The Jenner System               07:04 Friday, December 18, 2026     2
+
+                             customer_     customer_    customer_    customer_
+                      Obs    name              id       birthdate       age       promo     promo2
+
+                       1     Anna Lee          1        05FEB1990        21       winter      YA
+                       2     Hans Meyer        2        17APR1950        61       spring
+                       3     Lena Park         3        23AUG1993        19       summer      YA
+                       4     Omar Said         4        02NOV1940        71       fall        Se
+                       5     Tom Brandt        5        14JAN1985        26       winter
+

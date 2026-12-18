@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_p205e04_scan_find_split",
+  "source_file": "p205e04.sas",
+  "source_blob_sha": "6b34530b63245776e2eaf83d443c8d19b999c98c",
+  "source_commit": "c5f3d0a07bd395ef5c8494a4a809b71002d0b8c4",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas supplies mock Orion course tables (inline datalines) via a local libname."
+}
