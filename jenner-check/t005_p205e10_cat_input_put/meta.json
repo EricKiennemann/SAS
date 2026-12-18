@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_p205e10_cat_input_put",
+  "source_file": "p205e10.sas",
+  "source_blob_sha": "5524cdc50b1e4f1a28d8a6bee1f604facee9a9ef",
+  "source_commit": "c5f3d0a07bd395ef5c8494a4a809b71002d0b8c4",
+  "notes": "script.sas is a byte-identical copy of the source; autoexec.sas supplies mock Orion course tables (inline datalines) via a local libname."
+}

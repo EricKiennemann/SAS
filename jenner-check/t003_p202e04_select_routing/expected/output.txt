@@ -1,0 +1,23 @@
+                                                   The Jenner System               07:04 Friday, December 18, 2026     1
+
+                                                                        employee_    manager_
+                           Obs    department        job_title               id          id
+
+                            1     Administration    Office Assistant       1004        2002
+
+
+                                                   The Jenner System               07:04 Friday, December 18, 2026     2
+
+                                                                        employee_    manager_
+                          Obs    department          job_title              id          id
+
+                           1     Stock & Shipping    Warehouse Clerk       1005        2003
+
+
+                                                   The Jenner System               07:04 Friday, December 18, 2026     3
+
+                                                       job_     employee_    manager_
+                                  Obs    department    title        id          id
+
+                                   1     Purchasing    Buyer       1006        2004
+

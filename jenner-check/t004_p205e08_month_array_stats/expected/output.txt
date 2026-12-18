@@ -1,0 +1,21 @@
+                                                   The Jenner System               07:04 Friday, December 18, 2026     1
+
+                                             customer_    Month    Month    Month
+                                      Obs        id        Avg      Max      Sum
+
+                                       1         1         200      300      1500
+                                       2         2          63       75       263
+                                       3         3         401      420      2826
+                                       4         4          35       60       305
+                                       5         5         105      120       435
+
+
+                                                   The Jenner System               07:04 Friday, December 18, 2026     2
+
+                customer_
+         Obs        id       month1    month2    month3    month4    month5    month6    median    max    max2
+
+          1         1          100       200       150         .       300       250       200     300     250
+          2         3          400       380       410       395       420         .       400     420     410
+          3         4           10        20        30        40        50        60        35      60      50
+

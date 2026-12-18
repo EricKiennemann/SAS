@@ -1,0 +1,48 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* mock Orion data standing in for the course library */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d420e2e7b0df4d53b9040d2f0db988af
+3          data orion.orders;
+4            input order_id order_type customer_id employee_id order_date :date9. delivery_date :date9.;
+5            format order_date delivery_date date9.;
+6            datalines;
+17         ;
+18         run;
+
+NOTE: The data set ORION.ORDERS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         data work.ordertype;
+21         	length method $12;
+22         	set orion.orders;
+23         	if order_type = 1 then method = "Retail";
+24         	else if order_type = 2 then method = "catalog";
+25         	else if order_type = 3 then method = "internet";
+26         	else method = "unknown";
+27         run;
+
+NOTE: There were 10 observations read from the data set ORION.ORDERS.
+NOTE: The data set WORK.ORDERTYPE has 10 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+28
+29         proc print data=work.ordertype;
+30         	var order_id order_type method;
+31         run;
+
+NOTE: There were 10 observations read from the data set WORK.ORDERTYPE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32

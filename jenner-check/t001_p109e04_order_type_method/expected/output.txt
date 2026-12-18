@@ -1,0 +1,16 @@
+                                                   The Jenner System               07:04 Friday, December 18, 2026     1
+
+                                                 order_    order_
+                                          Obs      id       type     method
+
+                                            1       1         1      Retail
+                                            2       2         2      catalog
+                                            3       3         3      internet
+                                            4       4         1      Retail
+                                            5       5         4      unknown
+                                            6       6         2      catalog
+                                            7       7         3      internet
+                                            8       8         1      Retail
+                                            9       9         1      Retail
+                                           10      10         2      catalog
+

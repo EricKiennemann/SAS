@@ -1,0 +1,100 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion "."; /* mock Orion data standing in for the course library */
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_67fecb15ce6549bb95dc82564bf89567
+3          data orion.supplier;
+4            length supplier_name $ 30 country $ 2;
+5            input country $ supplier_name & $30.;
+6            datalines;
+12         ;
+13         run;
+
+NOTE: The data set ORION.SUPPLIER has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         data orion.customer_dim;
+15           length customer_name $ 25;
+16           input customer_id customer_birthdate :date9. customer_age customer_name & $25.;
+17           format customer_birthdate date9.;
+18           datalines;
+24         ;
+25         run;
+
+NOTE: The data set ORION.CUSTOMER_DIM has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         data work.region;
+28            set orion.supplier;
+29            length Region $ 17;
+30         	if country in ('CA', 'US') then do;
+31         		discount = 0.1;
+32         		discounttype = "required";
+33         		region = "north america";
+34         	end;
+35         	else do;
+36         		discount = 0.05;
+37         		discounttype = "optional";
+38         		region = "not north america";
+39         	end;
+40         	keep Supplier_Name Country Discount
+41         	DiscountType Region;
+42
+43         run;
+
+NOTE: There were 5 observations read from the data set ORION.SUPPLIER.
+NOTE: The data set WORK.REGION has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44
+45         proc print data=work.region;
+46         run;
+
+NOTE: There were 5 observations read from the data set WORK.REGION.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         /* level 2 */
+49
+50         data work.season;
+51         	set orion.customer_dim;
+52         	if qtr(Customer_BirthDate) = 1 then promo = "winter";
+53         	else if qtr(Customer_BirthDate) = 2 then promo = "spring";
+54         	else if qtr(Customer_BirthDate) = 3 then promo = "summer";
+55         	else if qtr(Customer_BirthDate) = 4 then promo = "fall";
+56         	if (customer_age > 18) and (customer_age <= 25) then promo2 = 'YA';
+57         	else if (customer_age >= 65) then promo2 = 'Senior';
+58         	else Promo2 = ' ';
+59         run;
+
+NOTE: There were 5 observations read from the data set ORION.CUSTOMER_DIM.
+NOTE: The data set WORK.SEASON has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         proc print data=work.season;
+62         run;
+
+NOTE: There were 5 observations read from the data set WORK.SEASON.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
